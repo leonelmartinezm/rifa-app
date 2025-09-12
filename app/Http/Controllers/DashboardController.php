@@ -120,10 +120,11 @@ class DashboardController extends Controller
      */
     public function confirmReset(Request $request)
     {
-        // Verifica si la contraseña proporcionada coincide con la configurada
-        $configuredPassword = env('ADMIN_PASSWORD', 'admin123');
+        // Obtiene el usuario autenticado
+        $user = Auth::user();
 
-        if ($request->password !== $configuredPassword) {
+        // Compara la contraseña del formulario con la contraseña hasheada del usuario
+        if (!Hash::check($request->password, $user->password)) {
             return redirect()->back()->with('error', 'Contraseña incorrecta.');
         }
 
