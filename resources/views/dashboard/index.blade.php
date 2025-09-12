@@ -8,6 +8,9 @@
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
         .table-container {
             max-height: 80vh;
             overflow-y: auto;
@@ -33,13 +36,40 @@
             50% { transform: scale(1.1); }
             100% { transform: scale(1); }
         }
-        /* Clase personalizada para dar ancho mínimo a los botones */
-        .btn-min-width {
-            min-width: 150px;
+        /* Estilos generales para los botones */
+        .btn-custom {
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: none;
         }
-        /* Clase para dar un ancho específico al botón de sortear */
-        .btn-draw-width {
-            min-width: 200px;
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Colores específicos para cada botón */
+        .btn-warning-gradient {
+            background-image: linear-gradient(45deg, #ffc107, #ff9800);
+            color: #fff;
+        }
+        .btn-primary-custom {
+            background-color: #007bff;
+            color: #fff;
+        }
+        .btn-secondary-custom {
+            background-color: #6c757d;
+            color: #fff;
+        }
+        .btn-danger-custom {
+            background-color: #dc3545;
+            color: #fff;
+        }
+        .btn-info-custom {
+            background-color: #17a2b8;
+            color: #fff;
         }
     </style>
 </head>
@@ -64,7 +94,7 @@
         <div class="d-flex justify-content-between align-items-center mb-3">
             <!-- Contenedor del lado izquierdo -->
             <div>
-                <button id="drawButton" class="btn btn-warning btn-lg animate-draw btn-draw-width">
+                <button id="drawButton" class="btn btn-warning-gradient btn-lg animate-draw btn-custom">
                     ¡Realizar Sorteo!
                 </button>
             </div>
@@ -73,14 +103,15 @@
             <div>
                 <form action="{{ route('dashboard.index') }}" method="GET" class="input-group">
                     <input type="text" name="search" class="form-control" placeholder="Buscar comprador o número...">
-                    <button type="submit" class="btn btn-primary">Buscar</button>
+                    <button type="submit" class="btn btn-primary-custom btn-custom">Buscar</button>
                 </form>
             </div>
             
             <!-- Contenedor del lado derecho -->
             <div class="d-flex gap-2">
-                <a href="{{ route('dashboard.index') }}" class="btn btn-secondary btn-min-width">Limpiar</a>
-                <button type="button" class="btn btn-danger btn-min-width" data-bs-toggle="modal" data-bs-target="#resetModal">
+                <a href="{{ url('/') }}" class="btn btn-info-custom btn-custom">Página Principal</a>
+                <a href="{{ route('dashboard.index') }}" class="btn btn-secondary-custom btn-custom">Limpiar</a>
+                <button type="button" class="btn btn-danger-custom btn-custom" data-bs-toggle="modal" data-bs-target="#resetModal">
                     Reiniciar Rifa
                 </button>
             </div>
@@ -126,7 +157,7 @@
                             <form action="{{ route('dashboard.destroy', $comprador->id) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de que deseas eliminar este registro?');">
+                                <button type="submit" class="btn btn-danger-custom btn-custom btn-sm" onclick="return confirm('¿Estás seguro de que deseas eliminar este registro?');">
                                     Eliminar
                                 </button>
                             </form>
@@ -156,8 +187,8 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-danger">Reiniciar</button>
+                        <button type="button" class="btn btn-secondary-custom btn-custom" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-danger-custom btn-custom">Reiniciar</button>
                     </div>
                 </form>
             </div>
